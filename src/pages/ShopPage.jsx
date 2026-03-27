@@ -183,19 +183,18 @@ export default function ShopPage() {
   }, []);
 
   useEffect(() => {
+    const loadProducts = async () => {
+      setError("");
+      const params = {};
+      if (category !== "All") params.category = category.toLowerCase();
+      if (search) params.search = search;
+      if (sortBy === "price-asc") params.sort = "price";
+      if (sortBy === "price-desc") params.sort = "-price";
+      
+      await fetchProducts(params);
+    };
     loadProducts();
-  }, [category, sortBy, search]);
-
-  const loadProducts = async () => {
-    setError("");
-    const params = {};
-    if (category !== "All") params.category = category.toLowerCase();
-    if (search) params.search = search;
-    if (sortBy === "price-asc") params.sort = "price";
-    if (sortBy === "price-desc") params.sort = "-price";
-    
-    await fetchProducts(params);
-  };
+  }, [category, sortBy, search, fetchProducts]);
 
   const handleAddToCart = async (productId) => {
     setError("");

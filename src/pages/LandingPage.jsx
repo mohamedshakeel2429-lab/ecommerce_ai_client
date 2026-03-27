@@ -203,8 +203,8 @@ export default function LandingPage() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
-            <a href="/deals" className="nav-link">Deals</a>
-            <a href="/login" className="nav-link">Account</a>
+            <Link to="/deals" className="nav-link">Deals</Link>
+            <Link to="/login" className="nav-link">Account</Link>
             <div style={{ position: "relative", cursor: "pointer" }}>
               <Link to="/cart">
   <IconSVG type="cart" />
@@ -267,7 +267,7 @@ export default function LandingPage() {
       <section style={{ maxWidth: 1400, margin: "100px auto", padding: "0 clamp(20px,5vw,80px)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 40 }}>
             <h2 style={{ fontSize: 42, fontFamily: "'Cormorant Garamond', serif" }}>Shop by Category</h2>
-            <a href="#" style={{ color: "#ffa500", fontWeight: 700, textDecoration: "none" }}>Browse All</a>
+            <Link to="/shop" style={{ color: "#ffa500", fontWeight: 700, textDecoration: "none" }}>Browse All</Link>
         </div>
         <div style={{ display: "flex", gap: 20, overflowX: "auto", paddingBottom: 20, scrollbarWidth: "none" }}>
           {CATEGORIES.map((cat, i) => (
@@ -304,19 +304,19 @@ export default function LandingPage() {
                 <div>
                     <h6 style={{ marginBottom: 20, fontSize: 16 }}>Shop</h6>
                     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                        {["Electronics", "Fashion", "Gaming", "Luxury"].map(l => <a key={l} href="#" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none", fontSize: 14 }}>{l}</a>)}
+                        {["Electronics", "Fashion", "Gaming", "Luxury"].map(l => <Link key={l} to="/shop" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none", fontSize: 14 }}>{l}</Link>)}
                     </div>
                 </div>
                 <div>
                     <h6 style={{ marginBottom: 20, fontSize: 16 }}>Company</h6>
                     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                        {["About Us", "Careers", "Press", "Sustainability"].map(l => <a key={l} href="#" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none", fontSize: 14 }}>{l}</a>)}
+                        {["About Us", "Careers", "Press", "Sustainability"].map(l => <span key={l} style={{ color: "rgba(255,255,255,0.4)", fontSize: 14, cursor: "pointer" }}>{l}</span>)}
                     </div>
                 </div>
                 <div>
                     <h6 style={{ marginBottom: 20, fontSize: 16 }}>Support</h6>
                     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                        {["Help Center", "Shipping", "Returns", "Contact"].map(l => <a key={l} href="#" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none", fontSize: 14 }}>{l}</a>)}
+                        {["Help Center", "Shipping", "Returns", "Contact"].map(l => <span key={l} style={{ color: "rgba(255,255,255,0.4)", fontSize: 14, cursor: "pointer" }}>{l}</span>)}
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
@@ -14,7 +14,7 @@ const PARTICLES = Array.from({ length: 30 }, (_, i) => ({
 export default function SignupPage() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
-  const [focused, setFocused] = useState("");
+  const [focusedField, setFocusedField] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -172,14 +172,14 @@ export default function SignupPage() {
                   <p className="label">Full Name</p>
                   <input className="input-field" placeholder="John Doe" value={form.name}
                     onChange={e => { setForm(f => ({ ...f, name: e.target.value })); setErrors(r => ({ ...r, name: "" })); }}
-                    onFocus={() => setFocused("name")} onBlur={() => setFocused("")} />
+                    onFocus={() => setFocusedField("name")} onBlur={() => setFocusedField("")} />
                   {errors.name && <p className="err">{errors.name}</p>}
                 </div>
                 <div style={{ marginBottom: 24 }}>
                   <p className="label">Email Address</p>
                   <input className="input-field" type="email" placeholder="john@example.com" value={form.email}
                     onChange={e => { setForm(f => ({ ...f, email: e.target.value })); setErrors(r => ({ ...r, email: "" })); }}
-                    onFocus={() => setFocused("email")} onBlur={() => setFocused("")} />
+                    onFocus={() => setFocusedField("email")} onBlur={() => setFocusedField("")} />
                   {errors.email && <p className="err">{errors.email}</p>}
                 </div>
                 <button className="btn-primary" onClick={() => {
