@@ -10,11 +10,13 @@ import CartPage from "./pages/CartPage";
  
 
 import { AuthProvider }  from "./context/AuthContext";
+import { CartProvider }  from "./context/CartContext";
 import ProtectedRoute    from "./components/ProtectedRoute";
 
 const App = () => {
   return (
     <AuthProvider>
+      <CartProvider>
       <Router>
         <Routes>
 
@@ -65,6 +67,7 @@ const App = () => {
 
         </Routes>
       </Router>
+      </CartProvider>
     </AuthProvider>
   );
 };

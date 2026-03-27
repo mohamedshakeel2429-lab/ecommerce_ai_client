@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const PARTICLES = Array.from({ length: 30 }, (_, i) => ({
   id: i,
@@ -19,6 +21,8 @@ export default function SignupPage() {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
+  const { register } = useAuth();
 
   useEffect(() => {
     setTimeout(() => setMounted(true), 50);
@@ -33,11 +37,29 @@ export default function SignupPage() {
     return e;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const e = validate();
     if (Object.keys(e).length) { setErrors(e); return; }
     setSubmitting(true);
-    setTimeout(() => { setSubmitting(false); setDone(true); }, 2200);
+    
+    try {
+      const result = await register({
+        name: form.name,
+        email: form.email,
+        password: form.password
+      });
+      
+      if (result.success) {
+        setDone(true);
+        setTimeout(() => navigate("/"), 2000);
+      } else {
+        setErrors({ email: result.error });
+      }
+    } catch (error) {
+      setErrors({ email: "Registration failed. Please try again." });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const strength = (() => {
