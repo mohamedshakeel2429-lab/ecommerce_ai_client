@@ -1,38 +1,23 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-// --- EXPANDED DUMMY DATA ---
+import { useCart } from "../context/CartContext";
+
+// --- CATEGORIES DATA ---
 const CATEGORIES = [
   { image: "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80", label: "Electronics", count: "2.4M+" },
   { image: "https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=80", label: "Fashion", count: "8.1M+" },
   { image: "https://images.unsplash.com/photo-1513507766391-aa3a70359f4a?w=400&q=80", label: "Home & Living", count: "3.6M+" },
-  { image: "https://images.unsplash.com/photo-1524578271613-d550eabcad51?w=400&q=80", label: "Books", count: "1.2M+" },
   { image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&q=80", label: "Gaming", count: "540K+" },
-  { image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80", label: "Luxury", count: "85K+" },
   { image: "https://images.unsplash.com/photo-1596462502278-27bfdc4033c8?w=400&q=80", label: "Beauty", count: "990K+" },
   { image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80", label: "Sports", count: "1.8M+" },
   { image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80", label: "Audio", count: "1.1M+" },
   { image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80", label: "Accessories", count: "4.2M+" },
 ];
 
-const PRODUCTS = [
-  { id: 1, name: "Sony WH-1000XM5", category: "Electronics", price: 349, original: 399, rating: 4.8, reviews: 12841, badge: "Best Seller", img: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&q=80" },
-  { id: 2, name: "Air Jordan 1 Retro", category: "Fashion", price: 180, original: 220, rating: 4.9, reviews: 8320, badge: "Hot", img: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&q=80" },
-  { id: 3, name: "MacBook Air M3", category: "Electronics", price: 1099, original: 1299, rating: 4.9, reviews: 5641, badge: "New", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80" },
-  { id: 4, name: "Dyson V15 Detect", category: "Home & Living", price: 649, original: 749, rating: 4.7, reviews: 3217, badge: "Deal", img: "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=500&q=80" },
-  { id: 5, name: "Kindle Paperwhite", category: "Books", price: 139, original: 189, rating: 4.8, reviews: 22100, badge: "Best Seller", img: "https://images.unsplash.com/photo-1592496001020-d31bd830651f?w=500&q=80" },
-  { id: 6, name: "PS5 DualSense Edge", category: "Gaming", price: 199, original: 229, rating: 4.9, reviews: 18490, badge: "Top Rated", img: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=500&q=80" },
-  { id: 7, name: "La Mer Moisturizer", category: "Beauty", price: 210, original: 360, rating: 4.6, reviews: 4100, badge: "Premium", img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500&q=80" },
-  { id: 8, name: "Garmin Forerunner", category: "Sports", price: 299, original: 399, rating: 4.7, reviews: 7620, badge: "Sale", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" },
-  { id: 9, name: "Razer BlackWidow V4", category: "Gaming", price: 169, original: 199, rating: 4.8, reviews: 3420, badge: "New", img: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=500&q=80" },
-  { id: 10, name: "Herman Miller Aeron", category: "Home & Living", price: 1420, original: 1650, rating: 5.0, reviews: 1205, badge: "Premium", img: "https://images.unsplash.com/photo-1505797149-43b0000ee797?w=500&q=80" },
-  { id: 11, name: "Canon EOS R5", category: "Electronics", price: 3299, original: 3899, rating: 4.9, reviews: 890, badge: "Hot", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80" },
-  { id: 12, name: "Hydro Flask 32oz", category: "Sports", price: 44, original: 55, rating: 4.7, reviews: 15600, badge: "Best Seller", img: "https://images.unsplash.com/photo-1602143393494-11116e7293b7?w=500&q=80" },
-];
-
 const HERO_SLIDES = [
-  { headline: "Premium Tech,", sub: "Unbeatable Prices", accent: "Up to 40% off Electronics", bg: "linear-gradient(135deg, #0d0d1a 0%, #1a0d2e 50%, #0d1a2e 100%)", glow: "rgba(100,60,255,0.2)", img: "https://images.unsplash.com/photo-1491933382434-500287f9b54b?w=1000&q=80" },
-  { headline: "Fashion", sub: "Forward Thinking", accent: "New Arrivals Every Day", bg: "linear-gradient(135deg, #1a0d0d 0%, #2e0d1a 50%, #1a1a0d 100%)", glow: "rgba(255,60,100,0.2)", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000&q=80" },
-  { headline: "Modern", sub: "Living Spaces", accent: "Redecorate for Less", bg: "linear-gradient(135deg, #0d1a0d 0%, #0d2e1a 50%, #1a1a0d 100%)", glow: "rgba(60,255,120,0.15)", img: "https://images.unsplash.com/photo-1616489953149-846176980617?w=1000&q=80" },
+  { headline: "Premium Tech,", sub: "Unbeatable Prices", accent: "Up to 40% off Electronics", bg: "linear-gradient(135deg, #0d0d1a 0%, #1a0d2e 50%, #0d1a2e 100%)", img: "https://images.unsplash.com/photo-1491933382434-500287f9b54b?w=1000&q=80" },
+  { headline: "Fashion", sub: "Forward Thinking", accent: "New Arrivals Every Day", bg: "linear-gradient(135deg, #1a0d0d 0%, #2e0d1a 50%, #1a1a0d 100%)", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000&q=80" },
+  { headline: "Modern", sub: "Living Spaces", accent: "Redecorate for Less", bg: "linear-gradient(135deg, #0d1a0d 0%, #0d2e1a 50%, #1a1a0d 100%)", img: "https://images.unsplash.com/photo-1616489953149-846176980617?w=1000&q=80" },
 ];
 
 const IconSVG = ({ type }) => {
@@ -91,13 +76,26 @@ function StarRating({ rating }) {
 function ProductCard({ product, index }) {
   const [hovered, setHovered] = useState(false);
   const [added, setAdded] = useState(false);
-  const discount = Math.round((1 - product.price / product.original) * 100);
+  const { addToCart } = useCart();
+  const discount = product.original ? Math.round((1 - product.price / product.original) * 100) : 0;
 
-  const handleAdd = (e) => {
+  const handleAdd = async (e) => {
     e.stopPropagation();
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
+    const result = await addToCart(product._id);
+    if (result.success) {
+      setAdded(true);
+      setTimeout(() => setAdded(false), 2000);
+    }
   };
+
+  const getBadge = () => {
+    if (discount > 30) return { text: "Hot Deal", color: "linear-gradient(135deg,#ef4444,#f97316)" };
+    if (discount > 20) return { text: "Sale", color: "linear-gradient(135deg,#22c55e,#16a34a)" };
+    if (product.stock < 10) return { text: "Low Stock", color: "linear-gradient(135deg,#8b5cf6,#7c3aed)" };
+    return { text: "Best Seller", color: "linear-gradient(135deg,#ff8c00,#ffcc00)" };
+  };
+
+  const badge = getBadge();
 
   return (
     <div
@@ -114,28 +112,28 @@ function ProductCard({ product, index }) {
         position: "relative", overflow: "hidden",
       }}
     >
-      <div style={{ position: "absolute", top: 12, left: 12, zIndex: 2, background: product.badge === "Best Seller" ? "linear-gradient(135deg,#ff8c00,#ffcc00)" : product.badge === "New" ? "linear-gradient(135deg,#4f46e5,#7c3aed)" : "linear-gradient(135deg,#ef4444,#f97316)", color: "#fff", fontSize: 9, fontWeight: 800, padding: "4px 10px", borderRadius: 30, textTransform: "uppercase", letterSpacing: 0.5 }}>
-        {product.badge}
+      <div style={{ position: "absolute", top: 12, left: 12, zIndex: 2, background: badge.color, color: "#fff", fontSize: 9, fontWeight: 800, padding: "4px 10px", borderRadius: 30, textTransform: "uppercase", letterSpacing: 0.5 }}>
+        {badge.text}
       </div>
 
       <div style={{ width: "100%", height: 200, borderRadius: 12, marginBottom: 16, overflow: "hidden", position: "relative", background: "#151520" }}>
         <img 
-          src={product.img} 
-          alt={product.name} 
+          src={product.image} 
+          alt={product.title} 
           style={{ width: "100%", height: "100%", objectFit: "cover", transform: hovered ? "scale(1.1)" : "scale(1)", transition: "transform 0.6s ease" }} 
         />
         <div style={{ position: "absolute", inset: 0, background: hovered ? "rgba(0,0,0,0.2)" : "transparent", transition: "0.3s" }} />
       </div>
 
       <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 10, fontFamily: "'DM Sans',sans-serif", textTransform: "uppercase", letterSpacing: 1.2, marginBottom: 4 }}>{product.category}</p>
-      <h3 style={{ color: "#f5f0e8", fontSize: 16, fontWeight: 600, fontFamily: "'DM Sans',sans-serif", marginBottom: 8, lineHeight: 1.2 }}>{product.name}</h3>
+      <h3 style={{ color: "#f5f0e8", fontSize: 16, fontWeight: 600, fontFamily: "'DM Sans',sans-serif", marginBottom: 8, lineHeight: 1.2 }}>{product.title}</h3>
       
-      <div style={{ marginBottom: 12 }}><StarRating rating={product.rating} /></div>
+      <div style={{ marginBottom: 12 }}><StarRating rating={4.5} /></div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
         <span style={{ fontSize: 20, fontWeight: 700, color: "#ffa500", fontFamily: "'DM Sans',sans-serif" }}>${product.price}</span>
-        <span style={{ fontSize: 13, color: "rgba(255,255,255,0.2)", textDecoration: "line-through" }}>${product.original}</span>
-        <span style={{ color: "#22c55e", fontSize: 12, fontWeight: 600 }}>-{discount}%</span>
+        {product.original && <span style={{ fontSize: 13, color: "rgba(255,255,255,0.2)", textDecoration: "line-through" }}>${product.original}</span>}
+        {discount > 0 && <span style={{ color: "#22c55e", fontSize: 12, fontWeight: 600 }}>-{discount}%</span>}
       </div>
 
       <button onClick={handleAdd} style={{
@@ -154,14 +152,19 @@ export default function LandingPage() {
   const [mounted, setMounted] = useState(false);
   const [heroSlide, setHeroSlide] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const { products, fetchProducts, cartCount } = useCart();
 
   useEffect(() => {
     setMounted(true);
     const interval = setInterval(() => setHeroSlide(s => (s + 1) % HERO_SLIDES.length), 6000);
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
+    
+    // Fetch products for featured section
+    fetchProducts({ limit: 8 });
+    
     return () => { clearInterval(interval); window.removeEventListener("scroll", handleScroll); };
-  }, []);
+  }, [fetchProducts]);
 
   const slide = HERO_SLIDES[heroSlide];
 
@@ -207,9 +210,9 @@ export default function LandingPage() {
             <Link to="/login" className="nav-link">Account</Link>
             <div style={{ position: "relative", cursor: "pointer" }}>
               <Link to="/cart">
-  <IconSVG type="cart" />
-</Link>
-              <div style={{ position: "absolute", top: -8, right: -10, background: "#ffa500", color: "#000", fontSize: 10, fontWeight: 800, width: 18, height: 18, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>3</div>
+                <IconSVG type="cart" />
+              </Link>
+              {cartCount > 0 && <span style={{ position: "absolute", top: -8, right: -10, background: "#ffa500", color: "#000", fontSize: 10, fontWeight: 800, width: 18, height: 18, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>{cartCount}</span>}
             </div>
           </div>
         </div>
@@ -230,8 +233,8 @@ export default function LandingPage() {
             </h1>
             <p style={{ fontSize: 18, color: "rgba(255,255,255,0.6)", marginBottom: 40, lineHeight: 1.6 }}>Experience the next generation of online shopping with curated collections and lightning-fast delivery.</p>
             <div style={{ display: "flex", gap: 15 }}>
-              <button onClick={() => window.location.href = "/shop"} style={{ padding: "18px 40px", borderRadius: 50, border: "none", background: "#ffa500", color: "#000", fontWeight: 700, fontSize: 16, cursor: "pointer" }}>Explore Collection</button>
-              <button style={{ padding: "18px 40px", borderRadius: 50, border: "1px solid rgba(255,255,255,0.2)", background: "transparent", color: "#fff", fontWeight: 700, fontSize: 16, cursor: "pointer" }}>View Deals</button>
+              <Link to="/shop" style={{ padding: "18px 40px", borderRadius: 50, border: "none", background: "#ffa500", color: "#000", fontWeight: 700, fontSize: 16, cursor: "pointer", textDecoration: "none", display: "inline-block" }}>Explore Collection</Link>
+              <Link to="/deals" style={{ padding: "18px 40px", borderRadius: 50, border: "1px solid rgba(255,255,255,0.2)", background: "transparent", color: "#fff", fontWeight: 700, fontSize: 16, cursor: "pointer", textDecoration: "none", display: "inline-block" }}>View Deals</Link>
             </div>
           </div>
         </div>
@@ -271,22 +274,29 @@ export default function LandingPage() {
         </div>
         <div style={{ display: "flex", gap: 20, overflowX: "auto", paddingBottom: 20, scrollbarWidth: "none" }}>
           {CATEGORIES.map((cat, i) => (
-            <div key={i} className="category-card" style={{ minWidth: 160, cursor: "pointer" }}>
+            <Link key={i} to="/shop" className="category-card" style={{ minWidth: 160, cursor: "pointer", textDecoration: "none", color: "inherit" }}>
                 <div style={{ width: 160, height: 160, borderRadius: "50%", overflow: "hidden", marginBottom: 15, border: "2px solid rgba(255,255,255,0.1)" }}>
                     <img src={cat.image} alt={cat.label} style={{ width: "100%", height: "100%", objectFit: "cover", transition: "0.5s ease" }} />
                 </div>
                 <h5 style={{ textAlign: "center", fontSize: 15, fontWeight: 600 }}>{cat.label}</h5>
                 <p style={{ textAlign: "center", fontSize: 12, color: "rgba(255,255,255,0.3)", marginTop: 4 }}>{cat.count} items</p>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
 
       <section style={{ maxWidth: 1400, margin: "100px auto", padding: "0 clamp(20px,5vw,80px)" }}>
-        <h2 style={{ fontSize: 42, fontFamily: "'Cormorant Garamond', serif", marginBottom: 40 }}>New Arrivals</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 30 }}>
-          {PRODUCTS.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 40 }}>
+          <h2 style={{ fontSize: 42, fontFamily: "'Cormorant Garamond', serif" }}>New Arrivals</h2>
+          <Link to="/shop" style={{ color: "#ffa500", fontWeight: 700, textDecoration: "none" }}>View All</Link>
         </div>
+        {products.length === 0 ? (
+          <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(255,255,255,0.5)" }}>Loading products...</div>
+        ) : (
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 30 }}>
+            {products.slice(0, 8).map((p, i) => <ProductCard key={p._id} product={p} index={i} />)}
+          </div>
+        )}
       </section>
 
       <footer style={{ borderTop: "1px solid rgba(255,255,255,0.05)", padding: "80px clamp(20px,5vw,80px) 40px", background: "#05050a" }}>

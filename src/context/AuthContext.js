@@ -8,17 +8,24 @@ export const useAuth = () => useContext(AuthContext);
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     const unsubscribe = authService.onAuthChange((authData) => {
       if (authData) {
         setUser(authData.user);
+        // Check if user has admin claim from auth service
+        const isUserAdmin = authData.user?.isAdmin === true;
+        setIsAdmin(isUserAdmin);
         localStorage.setItem("token", authData.token);
         localStorage.setItem("user", JSON.stringify(authData.user));
+        localStorage.setItem("isAdmin", JSON.stringify(isUserAdmin));
       } else {
         setUser(null);
+        setIsAdmin(false);
         localStorage.removeItem("token");
         localStorage.removeItem("user");
+        localStorage.removeItem("isAdmin");
       }
       setLoading(false);
     });
@@ -88,8 +95,10 @@ export const AuthProvider = ({ children }) => {
     try {
       await authService.logout();
       setUser(null);
+      setIsAdmin(false);
       localStorage.removeItem("token");
       localStorage.removeItem("user");
+      localStorage.removeItem("isAdmin");
     } catch (error) {
       console.error("Logout failed:", error);
     }
@@ -103,7 +112,8 @@ export const AuthProvider = ({ children }) => {
       register,
       loginWithGoogle,
       loading,
-      isAuthenticated: !!user 
+      isAuthenticated: !!user,
+      isAdmin
     }}>
       {children}
     </AuthContext.Provider>

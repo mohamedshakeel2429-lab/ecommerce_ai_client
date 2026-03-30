@@ -33,7 +33,8 @@ export default function CartPage() {
     loading, 
     removeFromCart, 
     updateQuantity,
-    clearCart
+    clearCart,
+    products
   } = useCart();
 
   useEffect(() => {
@@ -258,12 +259,14 @@ export default function CartPage() {
         <section style={{ marginTop: 100 }}>
           <h2 style={{ fontSize: 32, fontFamily: "'Cormorant Garamond', serif", marginBottom: 32 }}>You May Also Like</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 24 }}>
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} style={{ background: "rgba(255,255,255,0.025)", borderRadius: 20, padding: 16, border: "1px solid rgba(255,255,255,0.05)" }}>
-                <div style={{ width: "100%", height: 200, borderRadius: 12, background: "#151520" }} />
-                <h4 style={{ fontSize: 16, fontWeight: 600, marginTop: 16, marginBottom: 8 }}>Recommended Product {i}</h4>
+            {products.slice(0, 4).map((product) => (
+              <div key={product._id} style={{ background: "rgba(255,255,255,0.025)", borderRadius: 20, padding: 16, border: "1px solid rgba(255,255,255,0.05)" }}>
+                <div style={{ width: "100%", height: 200, borderRadius: 12, overflow: "hidden", background: "#151520" }}>
+                  <img src={product.image} alt={product.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                </div>
+                <h4 style={{ fontSize: 16, fontWeight: 600, marginTop: 16, marginBottom: 8 }}>{product.title}</h4>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span style={{ fontWeight: 700, color: "#ffa500" }}>$99</span>
+                  <span style={{ fontWeight: 700, color: "#ffa500" }}>${product.price}</span>
                   <Link to="/shop" style={{ background: "white", border: "none", padding: "6px 12px", borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: "pointer", textDecoration: "none", color: "#000" }}>View</Link>
                 </div>
               </div>
